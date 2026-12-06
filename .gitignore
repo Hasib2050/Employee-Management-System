@@ -1,0 +1,11 @@
+*.exe
+*.o
+*.out
+
+bin/
+obj/
+*.depend
+*.layout
+
+admin.txt
+employees.txt
