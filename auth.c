@@ -37,7 +37,7 @@ void hide_password(char *pass)
                 printf("\b \b");
             }
         }
-        else if (i < 29)
+        else if (ch != '|' && i < 29)
         {
             pass[i] = ch;
             i++;
@@ -104,8 +104,8 @@ int admin_login(char *admin_pass, char *recovery)
     char typed[30];
     char rec_typed[30];
     int tries;
-    int choice;
-
+    int choice = 0;
+    int c;
     clear_screen();
     printf("\n  +======================================+\n");
     printf("  |             ADMIN LOGIN              |\n");
