@@ -585,10 +585,19 @@ void give_raise(EMP *emp, int count)
     EMP *p;
     int id;
     int pos;
+    int c;
     float percent;
+    float base;
 
     printf("\n  Enter Employee ID: ");
-    scanf("%d", &id);
+    if (scanf("%d", &id) != 1)
+    {
+        while ((c = getchar()) != '\n' && c != EOF)
+        {
+        }
+        printf("\n  [!] Invalid ID. Please enter a number.\n");
+        return;
+    }
 
     pos = find_employee(emp, count, id);
     if (pos == -1)
@@ -598,11 +607,43 @@ void give_raise(EMP *emp, int count)
     }
 
     p = emp + pos;
+
+    if (p->salary <= 0)
+    {
+        printf("\n  [!] Current salary of %s is 0.00.\n", p->name);
+        printf("  Enter starting Basic Salary (numbers only, e.g. 45000): ");
+        if (scanf("%f", &base) != 1 || base <= 0)
+        {
+            while ((c = getchar()) != '\n' && c != EOF)
+            {
+            }
+            printf("\n  [!] Invalid salary.\n");
+            return;
+        }
+        while ((c = getchar()) != '\n' && c != EOF)
+        {
+        }
+        p->salary = base;
+        save_employees(emp, count);
+        printf("\n  [OK] Starting salary set to %.2f!\n", p->salary);
+        return;
+    }
+
     printf("  Old salary of %s: %.2f\n", p->name, p->salary);
     printf("  Raise in percent (example 10): ");
-    scanf("%f", &percent);
+    if (scanf("%f", &percent) != 1 || percent <= 0)
+    {
+        while ((c = getchar()) != '\n' && c != EOF)
+        {
+        }
+        printf("\n  [!] Invalid percentage.\n");
+        return;
+    }
+    while ((c = getchar()) != '\n' && c != EOF)
+    {
+    }
 
-    p->salary = p->salary + p->salary * percent / 100;
+    p->salary = p->salary + (p->salary * percent / 100.0f);
 
     save_employees(emp, count);
     printf("\n  [OK] New salary: %.2f\n", p->salary);
