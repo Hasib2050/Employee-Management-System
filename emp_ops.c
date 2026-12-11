@@ -525,6 +525,7 @@ void salary_slip(EMP *emp, int count, int index)
     EMP *p;
     int id;
     int pos;
+    int c;
     float per_day;
     float deduction;
     float net;
@@ -532,7 +533,14 @@ void salary_slip(EMP *emp, int count, int index)
     if (index == -1)
     {
         printf("\n  Enter Employee ID: ");
-        scanf("%d", &id);
+        if (scanf("%d", &id) != 1)
+        {
+            while ((c = getchar()) != '\n' && c != EOF)
+            {
+            }
+            printf("\n  [!] Invalid ID. Please enter a number.\n");
+            return;
+        }
         pos = find_employee(emp, count, id);
         if (pos == -1)
         {
@@ -547,7 +555,7 @@ void salary_slip(EMP *emp, int count, int index)
 
     p = emp + pos;
 
-    per_day   = p->salary / 30;
+    per_day   = p->salary / 30.0f;
     deduction = per_day * p->absent;
     net       = p->salary - deduction;
 
@@ -566,8 +574,12 @@ void salary_slip(EMP *emp, int count, int index)
     printf("  ------------------------------------------\n");
     printf("  NET SALARY   : %.2f\n", net);
     printf("  +========================================+\n");
-}
 
+    if (p->salary <= 0)
+    {
+        printf("\n  [!] Salary is 0.00. Set Basic Salary from Admin Panel -> [4] Update Employee -> [7].\n");
+    }
+}
 void give_raise(EMP *emp, int count)
 {
     EMP *p;
