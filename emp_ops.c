@@ -160,9 +160,18 @@ void update_employee(EMP *emp, int count)
     int pos;
     int choice = -1;
     int c;
+    float new_salary;
 
     printf("\n  Enter Employee ID to update: ");
-    scanf("%d", &id);
+    if (scanf("%d", &id) != 1)
+    {
+        while ((c = getchar()) != '\n' && c != EOF)
+        {
+        }
+        printf("\n  [!] Invalid ID. Please enter a number.\n");
+        pause_screen();
+        return;
+    }
 
     pos = find_employee(emp, count, id);
     if (pos == -1)
@@ -254,10 +263,23 @@ void update_employee(EMP *emp, int count)
                 break;
             case 7:
                 printf("\n  Current Salary : %.2f\n", p->salary);
-                printf("  New Salary     : ");
-                scanf("%f", &p->salary);
-                save_employees(emp, count);
-                printf("\n  [OK] Salary updated!\n");
+                printf("  New Salary (numbers only, e.g. 45000): ");
+                if (scanf("%f", &new_salary) != 1 || new_salary < 0)
+                {
+                    while ((c = getchar()) != '\n' && c != EOF)
+                    {
+                    }
+                    printf("\n  [!] Invalid salary. Enter a positive number only.\n");
+                }
+                else
+                {
+                    while ((c = getchar()) != '\n' && c != EOF)
+                    {
+                    }
+                    p->salary = new_salary;
+                    save_employees(emp, count);
+                    printf("\n  [OK] Salary updated to %.2f!\n", p->salary);
+                }
                 pause_screen();
                 break;
             case 8:
@@ -273,8 +295,21 @@ void update_employee(EMP *emp, int count)
                 scanf(" %29[^\n]", p->district);
                 printf("  New NID Number   : ");
                 scanf(" %24[^\n]", p->nid);
-                printf("  New Basic Salary : ");
-                scanf("%f", &p->salary);
+                printf("  New Basic Salary (numbers only): ");
+                if (scanf("%f", &new_salary) != 1 || new_salary < 0)
+                {
+                    while ((c = getchar()) != '\n' && c != EOF)
+                    {
+                    }
+                    printf("\n  [!] Invalid salary. Kept previous salary %.2f.\n", p->salary);
+                }
+                else
+                {
+                    while ((c = getchar()) != '\n' && c != EOF)
+                    {
+                    }
+                    p->salary = new_salary;
+                }
                 save_employees(emp, count);
                 printf("\n  [OK] All information updated!\n");
                 pause_screen();
@@ -288,7 +323,6 @@ void update_employee(EMP *emp, int count)
         }
     }
 }
-
 void update_my_profile(EMP *emp, int count, int index)
 {
     EMP *p = emp + index;
